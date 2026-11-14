@@ -223,6 +223,10 @@ nav {
 
 @media (max-width: 760px) {
   .header-menu { display: inline-flex; }
+  /* The four header controls fit a phone once the subtitle steps aside, as the
+     fleet Header Kit does at 700px; before this the bar ran the page to 476px. */
+  .header-bar { padding: 0 var(--space-4); }
+  .header-subtitle { display: none; }
   /* Prevent iOS from zooming into form fields on focus. */
   input, textarea, select, [type="search"] { font-size: 1rem; }
 }

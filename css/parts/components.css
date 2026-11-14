@@ -157,7 +157,7 @@
     radial-gradient(100% 90% at 50% 120%, rgba(176,21,176,.12) 0%, transparent 60%);
 }
 .splash__inner {
-  position: relative; text-align: center;
+  position: relative; text-align: center; padding: 0 var(--space-4);
   transform: translateY(8px); opacity: 0;
   transition: transform .42s .06s var(--ease-out-expo), opacity .42s .06s var(--ease-out-expo);
 }
@@ -181,6 +181,13 @@
 @keyframes splashPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .splash__prompt { animation: none; opacity: .8; }
+}
+/* The way out is visible, and a finger is told to tap rather than press a key. */
+.splash__skip { position: absolute; top: var(--space-4); right: var(--space-4); }
+.splash__tap { display: none; }
+@media (pointer: coarse) {
+  .splash__key { display: none; }
+  .splash__tap { display: inline; }
 }
 
 /* ── First-run coach-mark ───────────────────────────────────── */

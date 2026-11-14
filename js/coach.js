@@ -21,7 +21,12 @@ export function isCoachOpen() { return open; }
 export function maybeShowCoach(onComplete) {
   let seen = false;
   try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch { /* private mode */ }
-  if (seen) { onComplete?.(); return; }
+  // Every move on the card is a key. A touch-only screen has none to press, so
+  // the card would be a second gate teaching nothing it can use: skip it there,
+  // unmarked, so a later visit with a keyboard still gets it.
+  const touchOnly = window.matchMedia?.('(pointer: coarse)').matches &&
+    !window.matchMedia?.('(any-pointer: fine)').matches;
+  if (seen || touchOnly) { onComplete?.(); return; }
 
   const root = document.createElement('div');
   root.className = 'coach';

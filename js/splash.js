@@ -1,6 +1,7 @@
 // ── Boot splash ("press any key to continue") ────────────────
 // A game-style title screen: a beat of stillness before the console floods
-// in with tabs and data. Press any key, click, or tap to continue.
+// in with tabs and data. Press any key, click, or tap to continue; a visible
+// Skip does the same, and a touch screen reads "Tap to continue" (css).
 //
 // Behaviour (user choice): shows once on the first visit, then is remembered
 // off, so returning visitors land straight on the menu. A toggle in System
@@ -55,13 +56,16 @@ export function maybeShowSplash(onContinue) {
   root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-label', 'Questline title screen');
   root.tabIndex = -1;   // make the dialog focusable so root.focus() lands here
+  // The title is a <p>: the header already holds the page's one h1, and the
+  // dialog is named by its aria-label. Any click closes, Skip included.
   root.innerHTML = `
     <div class="splash__bg" aria-hidden="true"></div>
+    <button type="button" class="btn btn--ghost splash__skip">Skip</button>
     <div class="splash__inner">
       <span class="splash__kicker">Neorgon presents</span>
-      <h1 class="splash__title">Questline</h1>
+      <p class="splash__title">Questline</p>
       <p class="splash__tag">Operating model, as a game console</p>
-      <p class="splash__prompt"><span class="splash__caret">▸</span> Press any key to continue</p>
+      <p class="splash__prompt"><span class="splash__caret">▸</span> <span class="splash__key">Press any key to continue</span><span class="splash__tap">Tap to continue</span></p>
     </div>`;
   document.body.appendChild(root);
   open = true;

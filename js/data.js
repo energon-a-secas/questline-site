@@ -7,6 +7,7 @@
 // Content is intentionally generic: any team can map its own
 // roadmap and prioritization operating model onto this shape.
 
+import { sampleBanners } from './sample-events.js';
 import { SITE_GROUPS, SITES, SITES_BY_ID, SITE_LOGOS, siteMatches } from './sites.js';
 export { SITE_GROUPS, SITES, SITES_BY_ID, SITE_LOGOS, siteMatches };
 
@@ -514,77 +515,7 @@ export const INTEL_BY_ID = Object.fromEntries(INTEL.map(t => [t.id, t]));
  * optional hero background (a path under assets/); when absent, a layered
  * gradient stands in. `sections` are the reading-popup body blocks.
  */
-export const BANNERS = [
-  {
-    id: 'q3-planning',
-    accent: 'azure',
-    icon: 'compass-drafting',
-    kicker: 'Event · Now live',
-    title: 'Q3 Planning Window',
-    blurb: 'The planning gates are open. Stake your claims before the specs lock.',
-    deadline: '2026-07-15',
-    deadlineLabel: 'Specs due',
-    period: 'Jun 15 – Jul 15',
-    cta: 'Read the brief',
-    sections: [
-      { heading: 'What is happening',
-        body: 'The quarterly planning window is open across all teams. Candidate projects are being gathered, sized, and ranked against company objectives. Final specs are due before the window closes.' },
-      { heading: 'Your move this week',
-        body: 'Draft specs for any project you want to land in Q3 and tie each one to an objective. Get an early gut-check from a senior engineer so review week goes smoothly. Open the Chapters tab to onboard step by step.' },
-    ],
-  },
-  {
-    id: 'roadmap-lock',
-    accent: 'gold',
-    icon: 'flag-checkered',
-    kicker: 'Event · Milestone',
-    title: 'Roadmap Review & Plan Lock',
-    blurb: 'One last review pass before the quarter is sealed. Speak now or carry it over.',
-    deadline: '2026-07-31',
-    deadlineLabel: 'Plan locks',
-    period: 'Jul 20 – Jul 31',
-    cta: 'View the roadmap',
-    sections: [
-      { heading: 'What is happening',
-        body: 'Leadership and team leads do a final review of the proposed roadmap before commitments are locked. Dependencies and cross-team conflicts get surfaced and resolved here.' },
-      { heading: 'Your move this week',
-        body: 'Flag any dependency your work has on another team and confirm the capacity line is realistic. After lock, new scope means dropping something else.' },
-    ],
-  },
-  {
-    id: 'cert-season',
-    accent: 'gold',
-    icon: 'award',
-    kicker: 'Event · Limited time',
-    title: 'Certification Season',
-    blurb: 'Log your credentials and claim your spot. The learning budget refreshes once.',
-    deadline: '2026-07-10',
-    deadlineLabel: 'Submissions close',
-    period: 'Jun 15 – Jul 10',
-    cta: 'Open your profile',
-    href: '#profile',
-    sections: [
-      { heading: 'What is happening',
-        body: 'The annual certification and learning budget is open for the cycle. Cloud, security, and platform certs are all eligible, and approved exams are reimbursed in full.' },
-      { heading: 'Your move this week',
-        body: 'Pick a cert that maps to your growth plan and submit it for approval before the window closes. Already certified? Log existing credentials in your Profile so the skills directory stays current.' },
-    ],
-  },
-  {
-    id: 'whats-changing',
-    accent: 'violet',
-    icon: 'rss-square',
-    kicker: 'Event · Orientation',
-    title: 'What is changing, in brief',
-    blurb: 'Six shifts move us to one ranked backlog and continuous delivery.',
-    deadline: '2026-06-26',
-    deadlineLabel: 'Rollout begins',
-    period: 'Read in two minutes',
-    cta: 'Read the six shifts',
-    reader: 'shifts',
-    sections: [],
-  },
-];
+export const BANNERS = sampleBanners();
 
 /** Flat lookup by banner id. */
 export const BANNERS_BY_ID = Object.fromEntries(BANNERS.map(b => [b.id, b]));

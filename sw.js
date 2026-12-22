@@ -1,5 +1,5 @@
 // Questline Service Worker — offline-first caching strategy
-const CACHE_NAME = 'questline-v7';
+const CACHE_NAME = 'questline-v8';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -19,6 +19,7 @@ const STATIC_ASSETS = [
   '/js/theme.js',
   '/js/library.js',
   '/js/data.js',
+  '/js/sample-events.js',
   '/js/sites.js',
   '/js/state.js',
   '/js/render.js',
